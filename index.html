@@ -12,34 +12,83 @@
             max-width: 800px;
             margin: 0 auto;
             padding:16px ;
-        }
-        main{
+         }
+         main{
             background-color:#ffff ;
             color: #112A46;
-               max-width: 800px;
+            max-width: 800px;
             margin: 0 auto;
-            padding:16px
-        }
-        img{
+            padding:16px;
+         }
+         article {
+            display: flex;
+         }
+         img{
             width: 140px;
             height:140px ;
-        }
+         }
+         .artigo-autor{
+            font-weight: bold;
+         }
     </style>
-</head>
-<body>
+       </head>
+     <body>
     <header>
        <h1> Meu  blog</h1>
        <p>Irei compartilhar noticias da atualidade</p>
     </header>
 
     <main>
-        <img src ="imagens/logo.webp" alt="Logotipo circular minimalista em vetor sobre fundo branco,
-         composto por um balão de fala estilizado integrado a um megafone inclinado para a direita
-        com linhas de som. O design utiliza tons de azul-marinho (#112A46) e azul-claro (#ACC8E5) com uma
-        pequena estrela amarela de brilho no centro, simbolizando notícias rápidas, fofocas
-        e novidades bombásticas de forma moderna e sem texto."> 
-       <h2>Meu primeiro post</h2>
-        <p>Aqui irei compartilhar oque esta em alta na sociedade</p>
-     </main>
+        <article>
+          <img src ="imagens/logo.webp" alt="Logotipo circular minimalista em vetor sobre fundo branco,
+          composto por um balão de fala estilizado integrado a um megafone inclinado para a direita
+          com linhas de som. O design utiliza tons de azul-marinho (#112A46) e azul-claro (#ACC8E5) com uma
+          pequena estrela amarela de brilho no centro, simbolizando notícias rápidas, fofocas
+          e novidades bombásticas de forma moderna e sem texto.">
+         <div>
+           <h2>Meu primeiro post</h2>
+            <p class="artigo-autor">por : Ana Chris</p>
+            <p>Aqui irei compartilhar oque esta em alta na sociedade</p>
+            <button>💗 <span>0</span> </button>
+            <button>👍 <span>0</span> </button>
+         </div> 
+
+         <img src ="imagens/logo.webp" alt="Foto ilustrativa de bastidores de cinema e tapete vermelho em tons de azul-marinho e azul-claro,
+          representando rumores e movimentações de lançamento.">
+         <div>
+           <h2>EITA: estrela do cinema deixa pré-estreia mais
+             cedo e alimenta rumores sobre bastidores do filme!</h2>
+            <p class="artigo-autor">por : Ana Chris</p>
+            <p>A saída antecipada do tapete vermelho chamou a atenção de quem acompanhava a noite e já gera especulações nas redes.
+
+              O evento prometia reunir todo o elenco para celebrar o lançamento, mas um ator principal do longa deixou a pré-estreia antes mesmo do fim da sessão. Segundo relatos de quem estava na cobertura, a saída discreta aconteceu logo após uma sequência de fotos sem um dos colegas de cena.
+
+             Nos comentários, fãs começaram a levantar hipóteses sobre desentendimentos durante as gravações ou agendas apertadas de última hora. Até o momento, não houve qualquer pronunciamento oficial, mas o episódio já virou assunto entre os admiradores da produção.</p>
+            <button>💗 <span>0</span> </button>
+            <button>👍 <span>0</span> </button>
+         </div> 
+       </article>
+        </main>
 </body>
+<script>
+    const botoes = document.querySelectorAll("button");
+   botoes.forEach(function (botao) {
+   let curtiu = false;
+
+   botao.addEventListener("click", botaoClicado);
+
+  function botaoClicado() {
+console.log("fui clicado");
+let texto = botao.querySelector("span");
+
+   if (curtiu === false) {
+   texto.textContent++;
+   curtiu = true;
+   } else {
+   texto.textContent--;
+   curtiu = false;
+  }
+ }
+ });
+</script>
  </html>
